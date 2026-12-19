@@ -1,0 +1,20 @@
+{
+  "name": "parcel-sim",
+  "version": "0.1.0",
+  "description": "Discrete-event simulation of a parcel receiving warehouse",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "sim": "npm run build --silent && node dist/cli.js",
+    "test": "tsc -p tsconfig.test.json && node --test \"dist/.test/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
