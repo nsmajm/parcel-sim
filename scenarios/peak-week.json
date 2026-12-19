@@ -1,0 +1,32 @@
+{
+  "name": "peak-week",
+  "description": "Sale peak: arrivals run at 4x the base rate on days 3 to 5. Roughly the same weekly volume as the baseline, concentrated into the peak. Synthetic data only.",
+  "days": 7,
+  "customers": 1200,
+  "pickupTime": "17:00",
+  "arrivals": {
+    "windowStart": "06:00",
+    "windowEnd": "22:00",
+    "baseParcelsPerHour": 21,
+    "parcelsPerOrderWeights": [35, 25, 20, 12, 8],
+    "followUpDelayMeanHours": 10,
+    "peak": {
+      "multiplier": 4,
+      "days": [3, 4, 5]
+    }
+  },
+  "stations": [
+    {"id": "receiving-1", "kind": "receiving", "capacity": 1, "serviceTime": {"type": "lognormal", "mean": 3.0, "sd": 1.0}},
+    {"id": "receiving-2", "kind": "receiving", "capacity": 1, "serviceTime": {"type": "lognormal", "mean": 3.0, "sd": 1.0}},
+    {"id": "receiving-3", "kind": "receiving", "capacity": 1, "serviceTime": {"type": "lognormal", "mean": 3.0, "sd": 1.0}},
+    {"id": "holding-shelf", "kind": "holding", "capacity": 4, "serviceTime": {"type": "triangular", "min": 0.5, "mode": 1.0, "max": 2.0}},
+    {"id": "packing-1", "kind": "packing", "capacity": 1, "serviceTime": {"type": "triangular", "min": 4.0, "mode": 6.0, "max": 10.0}},
+    {"id": "packing-2", "kind": "packing", "capacity": 1, "serviceTime": {"type": "triangular", "min": 4.0, "mode": 6.0, "max": 10.0}},
+    {"id": "packing-3", "kind": "packing", "capacity": 1, "serviceTime": {"type": "triangular", "min": 4.0, "mode": 6.0, "max": 10.0}},
+    {"id": "outbound-dock", "kind": "outbound", "capacity": 2, "serviceTime": {"type": "uniform", "min": 1.0, "max": 3.0}}
+  ],
+  "shifts": [
+    {"name": "early", "start": "06:00", "end": "14:30", "workers": {"receiving": 5, "packing": 6, "outbound": 4}},
+    {"name": "late", "start": "13:30", "end": "22:00", "workers": {"receiving": 5, "packing": 6, "outbound": 4}}
+  ]
+}
